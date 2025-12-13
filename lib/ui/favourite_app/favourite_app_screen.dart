@@ -23,7 +23,23 @@ class _FavouriteAppScreenState extends State<FavouriteAppScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Todo App")),
+      appBar: AppBar(
+        title: Text("Todo App"),
+        actions: [
+          BlocBuilder<FavouriteBloc, FavouriteState>(
+            builder: (context, state) {
+              return state.tempFavouriteList.isNotEmpty
+                  ? IconButton(
+                      onPressed: () {
+                        context.read<FavouriteBloc>().add(DeleteItem());
+                      },
+                      icon: Icon(Icons.delete, color: Colors.red),
+                    )
+                  : SizedBox();
+            },
+          ),
+        ],
+      ),
       body: BlocBuilder<FavouriteBloc, FavouriteState>(
         builder: (context, state) {
           switch (state.listStatus) {
@@ -39,6 +55,29 @@ class _FavouriteAppScreenState extends State<FavouriteAppScreen> {
                   itemBuilder: (context, index) {
                     return Card(
                       child: ListTile(
+                        leading: Checkbox(
+                          value:
+                              state.tempFavouriteList.contains(
+                                state.favouriteItemList[index],
+                              )
+                              ? true
+                              : false,
+                          onChanged: (v) {
+                            if (v!) {
+                              context.read<FavouriteBloc>().add(
+                                SelectItem(
+                                  item: state.favouriteItemList[index],
+                                ),
+                              );
+                            } else {
+                              context.read<FavouriteBloc>().add(
+                                UnSelectItem(
+                                  item: state.favouriteItemList[index],
+                                ),
+                              );
+                            }
+                          },
+                        ),
                         trailing: IconButton(
                           onPressed: () {
                             FavouriteItemModel favouriteItemModel =

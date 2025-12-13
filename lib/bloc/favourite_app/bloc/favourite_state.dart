@@ -7,20 +7,26 @@ enum ListStatus { LOADING, SUCCESS, FAILURE }
 
 class FavouriteState extends Equatable {
   final List<FavouriteItemModel> favouriteItemList;
+  List<FavouriteItemModel> tempFavouriteList = [];
   final ListStatus listStatus;
-  const FavouriteState({
+  FavouriteState({
     this.listStatus = ListStatus.LOADING,
-    this.favouriteItemList = const []});
+    this.tempFavouriteList = const [],
+    this.favouriteItemList = const [],
+  });
 
-  FavouriteState copyWith({List<FavouriteItemModel>? favouriteItemList,
-                              ListStatus? listStatus
+  FavouriteState copyWith({
+    List<FavouriteItemModel>? favouriteItemList,
+    ListStatus? listStatus,
+    List<FavouriteItemModel>? tempFavouriteList,
   }) {
     return FavouriteState(
       favouriteItemList: favouriteItemList ?? this.favouriteItemList,
-      listStatus: listStatus ?? this.listStatus
+      listStatus: listStatus ?? this.listStatus,
+      tempFavouriteList: tempFavouriteList ?? this.tempFavouriteList,
     );
   }
 
   @override
-  List<Object> get props => [favouriteItemList,listStatus];
+  List<Object> get props => [favouriteItemList, listStatus, tempFavouriteList];
 }
